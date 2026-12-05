@@ -1,0 +1,59 @@
+@use "./variables.scss" as *;
+
+:root {
+  --footnote-accent: #ff6a03;
+  --footnote-accent-hover: #e45800;
+  --footnote-accent-soft: #ff873d;
+}
+
+body {
+  --color-accent: var(--footnote-accent);
+  --color-accent-1: var(--footnote-accent-hover);
+  --color-accent-2: var(--footnote-accent-soft);
+  --interactive-accent: var(--footnote-accent);
+  --interactive-accent-hover: var(--footnote-accent-hover);
+  --link-color: var(--footnote-accent);
+  --link-color-hover: var(--footnote-accent-hover);
+  --link-external-color: var(--footnote-accent);
+  --link-external-color-hover: var(--footnote-accent-hover);
+}
+
+#quartz-root > #quartz-body {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: calc(max(0.75rem, env(safe-area-inset-top)) + 0.5rem) 1rem 2rem;
+
+  > .sidebar,
+  > .center > .page-header:not(:has([data-quartz-component])),
+  > .center > hr,
+  > .center > .page-footer:empty,
+  button.darkmode {
+    display: none;
+  }
+
+  > .center > article {
+    margin-block-start: 0;
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+  }
+}
+
+// Preserve the compact reading layout and make keyboard focus and wide formulas usable.
+#quartz-root {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--footnote-accent);
+    outline-offset: 3px;
+  }
+
+  article .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
